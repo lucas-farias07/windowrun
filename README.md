@@ -1,4 +1,4 @@
-# 🚀 windowrun — a fast, fzf-powered app launcher
+# 🚀 windowrun: a fast, fzf-powered app launcher
 
 A light, fzf-based app launcher written in Go.
 
@@ -131,5 +131,11 @@ It lets you:
 }
 ```
 
-##### Extensions:
+#### Extensions:
 I am planning on adding extensions to windowrun similar to how I did windowrun-extended for the old version. But I still need to learn more stuff about go (don't want to be Ai-assisted forever) before going in-depth in an extension system.
+
+What I have planned until now:
+- extensions will be made with shell scripts
+- extensions list will be opened with `windowrun --extensions`
+- awww/swaybg wpp selection support as the first extension
+- AI chatting extension (will take a long time)
