@@ -13,8 +13,8 @@ type Base struct {
 }
 
 type Settings struct {
-	Base       Base              `json:"base"`
-	Extensions []json.RawMessage `json:"extensions"`
+	Base       Base     `json:"base"`
+	Extensions []string `json:"extensions"`
 }
 
 func Config(path string) (*Settings, error) {
@@ -32,5 +32,6 @@ func Config(path string) (*Settings, error) {
 	if err := json.Unmarshal(std, &s); err != nil {
 		return nil, err
 	}
+
 	return &s, nil
 }
