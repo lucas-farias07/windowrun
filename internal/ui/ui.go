@@ -13,6 +13,22 @@ import (
 	"windowrun/internal/desktop"
 )
 
+func HelpCommand() {
+	fmt.Println(
+		" windowrun - a fzf-based app and extension menu:\n",
+		"  --extensions: Launches the extension menu that reads enabled plugins in the config.jsonc and returns them\n",
+		"  --help:       This command you are seeing right now\n",
+		"For the default usage of windowrun, pass no flags\n")
+}
+
+func ErrorPrint(err error) {
+	fmt.Fprintln(os.Stderr, "If a program error, please open an issue at https://github.com/lucas-farias07/windowrun/issues \n windowrun:", err)
+}
+
+func UnknownFlagPrint(flag string) {
+	fmt.Fprintln(os.Stderr, "unknown flag '", flag, "', please check your command flags for typos or --help to see more.")
+}
+
 func App(entries []desktop.Entry) (*desktop.Entry, error) {
 	var in, out bytes.Buffer
 
