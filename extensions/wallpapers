@@ -21,4 +21,15 @@ if [ "$2" = preview ]; then
 fi
 
 # TODO: support for other daemons/wallpaper proccesses too
-awww img "$PWD/$1"
+setter=awww   # awww, swww(deprecated), swaybg, hyprpaper, feh, gnome, kde
+img=$PWD/$1
+
+case $setter in
+  awww|swww) "$setter" img "$img" ;;
+  swaybg)    pkill swaybg; setsid -f swaybg -m fill -i "$img" &>/dev/null ;;
+  hyprpaper) hyprctl hyprpaper preload "$img"; hyprctl hyprpaper wallpaper ",$img" ;;
+  feh)       feh --bg-fill "$img" ;;
+  gnome)     for k in picture-uri picture-uri-dark; do gsettings set org.gnome.desktop.background $k "file://$img"; done ;;
+  kde)       plasma-apply-wallpaperimage "$img" ;;
+  *)         echo "unknown setter: $setter" >&2; exit 1 ;;
+esac
