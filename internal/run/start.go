@@ -46,7 +46,7 @@ func Start() error {
 	return Spawn(*choice)
 }
 
-func ScriptStart() (Err error) {
+func ExtensionStart() (Err error) {
 
 	configDir, err := paths.ConfigDir()
 	if err != nil {
@@ -59,7 +59,13 @@ func ScriptStart() (Err error) {
 	}
 	entries := config.LoadExtensions(cfg.Extensions)
 
-	
-	
-	return
+	choice, err := ui.ExtensionsApp(entries)
+	if err != nil {
+		return err
+	}
+	if choice == nil {
+		return nil
+	}
+
+	return ExtensionSpawn(*choice)
 }

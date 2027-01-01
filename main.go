@@ -8,8 +8,18 @@ import (
 )
 
 func main() {
-	if err := run.Start(); err != nil {
-		fmt.Fprintln(os.Stderr, "windowrun:", err)
-		os.Exit(1)
+	flag := os.Args[1]
+	switch flag {
+	case "--extensions":
+		if err := run.ExtensionStart(); err != nil {
+			fmt.Fprintln(os.Stderr, "windowrun:", err)
+			os.Exit(1)
+		}
+	default:
+		if err := run.Start(); err != nil {
+			fmt.Fprintln(os.Stderr, "windowrun:", err)
+			os.Exit(1)
+		}
 	}
+
 }
