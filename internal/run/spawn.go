@@ -43,7 +43,7 @@ func ExtensionSpawn(e config.ExtensionEntry) error {
 	args := []string{"--prompt=[" + e.Name + "]> "}
 
 	if e.HasPreview {
-		args = append(args, "--preview='"+e.ScriptPath+"' {2..} preview")
+		args = append(args, "--preview='"+e.ScriptPath+"' {} preview") // not {2..} anymore
 	}
 
 	cmd := exec.Command("fzf", args...)
