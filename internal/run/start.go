@@ -46,6 +46,20 @@ func Start() error {
 	return Spawn(*choice)
 }
 
-func ScriptStart() error {
+func ScriptStart() (Err error) {
 
+	configDir, err := paths.ConfigDir()
+	if err != nil {
+		return err
+	}
+
+	cfg, err := config.Config(filepath.Join(configDir, "config.jsonc"))
+	if err != nil {
+		config.Complain()
+	}
+	entries := config.LoadExtensions(cfg.Extensions)
+
+	
+	
+	return
 }

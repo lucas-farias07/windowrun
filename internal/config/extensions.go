@@ -13,8 +13,11 @@ type ExtensionEntry struct {
 	ScriptPath string
 }
 
+// weird code begins
 // a friend keeps trying to run it even with the error showing thousands of times
 // it should not be breaking lmaooo im crine
+// TODO: make this more general to use
+// Use when dont want to think about the error that should be returned yet. But must put a TODO on top too so someone can find it to fix (prob just me but whatever)
 var warnings = []string{
 	"wtf happened to the config folder? pls create it again otherwise your pc will nuke",
 	"why dont you believe me?",
@@ -26,7 +29,7 @@ func strikeFile() string {
 	return filepath.Join(os.TempDir(), "windowrun-strikes")
 }
 
-func complain() {
+func Complain() {
 	data, _ := os.ReadFile(strikeFile())
 	n, _ := strconv.Atoi(string(data)) // missing file = 0
 	n = max(0, min(n, len(warnings)-1))
@@ -37,11 +40,13 @@ func complain() {
 	os.Exit(1)
 }
 
+// weird code ends
+
 func LoadExtensions(extensions []string) (extensionEntries []ExtensionEntry) {
 	configFolder, err := paths.ConfigDir()
 	if err != nil {
 		//panic("wtf happened to the config folder? pls create it again otherwise your pc will nuke")
-		complain()
+		Complain()
 	}
 	_ = os.Remove(strikeFile())
 

@@ -6,10 +6,10 @@ import (
 	"os/exec"
 	"syscall"
 
+	"windowrun/internal/config"
 	"windowrun/internal/desktop"
 )
 
-// Spawn launches the entry detached from windowrun (own session, no stdio).
 func Spawn(e desktop.Entry) error {
 	var cmd *exec.Cmd
 
@@ -22,6 +22,23 @@ func Spawn(e desktop.Entry) error {
 	} else {
 		cmd = exec.Command("sh", "-c", e.Exec)
 	}
+
+	cmd.SysProcAttr = &syscall.SysProcAttr{Setsid: true}
+
+	if err := cmd.Start(); err != nil {
+		return err
+	}
+	return cmd.Process.Release()
+}
+
+func ExtensionSpawn(e config.ExtensionEntry) error {
+	var cmd *exec.Cmd
+
+	term := os.Getenv("TERMINAL")
+	if term == "" {
+		return errors.New("$TERMINAL is not set")
+	}
+	cmd = exec.Command(term, "sh", "-c", e.Exec)
 
 	cmd.SysProcAttr = &syscall.SysProcAttr{Setsid: true}
 
