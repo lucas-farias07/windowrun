@@ -6,10 +6,9 @@ cd ~/Pictures/Wallpapers || exit 1
 # preview of the highlighted entry picture
 # testing in kitty could not return the image since kitty has its own protocol instead of sixel
 # looks like ghostty has the same issue
-# zed terminal and others with no image support will just display as symbols :)
+# others with no image support will just display as symbols :)
 if [ "$2" = preview ]; then
   case "$TERM_PROGRAM:$TERM" in
-    zed:*)                          format=symbols ;;
     *:foot*|WezTerm:*)              format=sixel ;;
     *:xterm-kitty|*:xterm-ghostty)  format=kitty ;;
     *)                              format=symbols ;;
@@ -17,7 +16,7 @@ if [ "$2" = preview ]; then
   [ -n "$KONSOLE_VERSION" ] && format=sixel
 
   chafa -f "$format" -s "${FZF_PREVIEW_COLUMNS}x$((FZF_PREVIEW_LINES-3))" "$1"
-  exec identify -format '%wx%h  %m  %b\n' "$1[0]"
+  exec identify -format '%wx%h  %m\n' "$1[0]"
 fi
 
 # TODO: support for other daemons/wallpaper proccesses too
