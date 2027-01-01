@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# windowrun: preview
+cd ~/Pictures/Wallpapers || exit 1
+[ $# = 0 ] && exec ls
+
+# preview of the highlighted entry picture
+if [ "$2" = preview ]; then
+  chafa -f sixel -s "${FZF_PREVIEW_COLUMNS}x$((FZF_PREVIEW_LINES-3))" "$1"
+  exec identify -format '%wx%h  %m  %b\n' "$1[0]"
+fi
+
+awww img "$PWD/$1"

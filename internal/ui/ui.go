@@ -53,7 +53,7 @@ func ExtensionsApp(entries []config.ExtensionEntry) (*config.ExtensionEntry, err
 		fmt.Fprintf(&in, "%s\t%d\n", name, i)
 	}
 
-	cmd := exec.Command("fzf", "--prompt=~ ", "--delimiter=\t", "--with-nth=1")
+	cmd := exec.Command("fzf", "--prompt=> ", "--delimiter=\t", "--with-nth=1")
 	cmd.Stdin, cmd.Stdout, cmd.Stderr = &in, &out, os.Stderr
 
 	if err := cmd.Run(); err != nil {

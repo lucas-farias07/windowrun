@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os"
 	"os/exec"
+	"strings"
 	"syscall"
 
 	"windowrun/internal/config"
@@ -39,7 +40,7 @@ func ExtensionSpawn(e config.ExtensionEntry) error {
 		return err
 	}
 
-	args := []string{"--prompt=" + e.Name + "> "}
+	args := []string{"--prompt=[" + e.Name + "]> "}
 
 	if e.HasPreview {
 		args = append(args, "--preview='"+e.ScriptPath+"' {2..} preview")
@@ -54,7 +55,7 @@ func ExtensionSpawn(e config.ExtensionEntry) error {
 		return err
 	}
 
-	cmd2 := exec.Command(e.ScriptPath, string(out))
+	cmd2 := exec.Command(e.ScriptPath, strings.TrimSuffix(string(out), "\n"))
 	cmd2.Stdin, cmd2.Stdout, cmd2.Stderr = os.Stdin, os.Stdout, os.Stderr
 	return cmd2.Run()
 }
