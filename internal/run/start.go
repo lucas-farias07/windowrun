@@ -55,6 +55,7 @@ func ExtensionStart() (Err error) {
 
 	cfg, err := config.Config(filepath.Join(configDir, "config.jsonc"))
 	if err != nil {
+		// TODO
 		config.Complain()
 	}
 	entries := config.LoadExtensions(cfg.Extensions)

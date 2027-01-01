@@ -18,10 +18,10 @@ type ExtensionEntry struct {
 // weird code begins
 // a friend keeps trying to run it even with the error showing thousands of times
 // it should not be breaking lmaooo im crine
-// TODO: make this more general to use
-// Use when dont want to think about the error that should be returned yet. But must put a TODO on top too so someone can find it to fix (prob just me but whatever)
+// TODO: make this more general to use DONE
+// Use when dont want to think about the error that should be returned yet but must put a TODO on top too so someone can find it to fix (prob just me but whatever)
 var warnings = []string{
-	"wtf happened to the config folder? pls create it again otherwise your pc will nuke",
+	"Unspecified error happened! Please report course of action so error can be reproduced. Don't keep forcing or your pc will nuke",
 	"why dont you believe me?",
 	"you were warned",
 	"NUUUUUKE... yes that was it. wait for a fix or fix it yourself godamnit",
@@ -61,6 +61,7 @@ func hasPreview(path string) bool { //check if the extension should give a previ
 func LoadExtensions(extensions []string) (extensionEntries []ExtensionEntry) {
 	configFolder, err := paths.ConfigDir()
 	if err != nil {
+		// TODO
 		//panic("wtf happened to the config folder? pls create it again otherwise your pc will nuke")
 		Complain()
 	}
