@@ -55,10 +55,12 @@ func ExtensionStart() (Err error) {
 
 	cfg, err := config.Config(filepath.Join(configDir, "config.jsonc"))
 	if err != nil {
-		// TODO
-		config.Complain()
+		return err
 	}
-	entries := config.LoadExtensions(cfg.Extensions)
+	entries, err := config.LoadExtensions(cfg.Extensions)
+	if err != nil {
+		return err
+	}
 
 	choice, err := ui.ExtensionsApp(entries)
 	if err != nil {

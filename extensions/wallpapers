@@ -19,7 +19,6 @@ if [ "$2" = preview ]; then
   exec identify -format '%wx%h  %m\n' "$1[0]"
 fi
 
-# TODO: support for other daemons/wallpaper proccesses too
 setter=awww   # awww, swww(deprecated), swaybg, hyprpaper, feh, gnome, kde
 img=$PWD/$1
 
